@@ -41,7 +41,7 @@ The only compulsory function export. Called to initialize the plugin. The struct
 
 These flags are sent by Xemu so the plugin can see what SDL runs on. It's only important if you have the problem that your own widget want to use with Xemu as a plugin supports both of Wayland and X11, and you don't know what Xemu uses at all. Surely, if your plugin is nothing to do with X11/Wayland, you don't need to worry on these flags.
 
-Other fields of the `struct xemuplugingui_init_st` can be studied in `common/xemu_plugingui.h` in this repository.
+Other fields of the `struct xemuplugingui_info_st` can be studied in `common/xemu_plugingui.h` in this repository.
 
 More flags may be added in the future though!
 
