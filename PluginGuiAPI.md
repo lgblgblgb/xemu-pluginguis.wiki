@@ -30,14 +30,18 @@ if Xemu needs to break the API in the future it will use another `PLUGINGUI_COMP
 
 If plugin's compatibility level does not match with Xemu's, Xemu will refuse to use the plugin, even `XemuPluginGuiAPI_init()` won't be called!
 
-## int XemuPluginGuiAPI_init ( const int flags );
+## int XemuPluginGuiAPI_init ( struct xemuplugingui_init_st *info_struct );
 
-The only compulsory function export. Called to initialize the plugin. Flags (bit field):
+The only compulsory function export. Called to initialize the plugin. The struct pointer holds various information and also a function pointer `info_struct->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()` in this function), however, if you plan to use this `info_struct`, then first, you need to save this pointer to a variable, second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
+
+`info_struct->flags` are (bit-fields):
 
     PLUGINGUI_INITFLAG_X11          1
     PLUGINGUI_INITFLAG_WAYLAND      2
 
 These flags are sent by Xemu so the plugin can see what SDL runs on. It's only important if you have the problem that your own widget want to use with Xemu as a plugin supports both of Wayland and X11, and you don't know what Xemu uses at all. Surely, if your plugin is nothing to do with X11/Wayland, you don't need to worry on these flags.
+
+Other fields of the `struct xemuplugingui_init_st` can be studied in `common/xemu_plugingui.h` in this repository.
 
 More flags may be added in the future though!
 
