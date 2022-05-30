@@ -32,7 +32,7 @@ If plugin's compatibility level does not match with Xemu's, Xemu will refuse to 
 
 ## int XemuPluginGuiAPI_init ( struct xemuplugingui_info_st *info );
 
-The only compulsory function export. Called to initialize the plugin. The struct pointer holds various information and also a function pointer `info->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()` in this function), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer to a variable (since it won't be provided again just here in "init"), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
+The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer to a variable (since it won't be provided again just here in "init"), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
 
 `info->flags` are (bit-fields):
 
@@ -41,13 +41,13 @@ The only compulsory function export. Called to initialize the plugin. The struct
 
 These flags are sent by Xemu so the plugin can see what SDL runs on. It's only important if you have the problem that your own widget want to use with Xemu as a plugin supports both of Wayland and X11, and you don't know what Xemu uses at all. Surely, if your plugin is nothing to do with X11/Wayland, you don't need to worry on these flags.
 
-Other fields of the `struct xemuplugingui_info_st` can be studied in `common/xemu_plugingui.h` in this repository.
-
 More flags may be added in the future though!
 
-Should return with ZERO in case of success, any other values are considered error, and the plugin won't be used further by Xemu.
+Other fields of the `struct xemuplugingui_info_st` can be studied in `common/xemu_plugingui.h` in this repository.
 
-This function is called by Xemu _after_ `XemuPluginGuiAPI_compatibility_const` is checked to be able to tell that the plugin is compatible with the current Xemu trying to use your plugin.
+This function should return with ZERO in case of success, any other values are considered error, and the plugin won't be used further by Xemu.
+
+This function is called by Xemu _after_ `XemuPluginGuiAPI_compatibility_const` is checked successfully to be able to tell that the plugin is compatible with the current Xemu trying to use your plugin.
 
 ## void XemuPluginGuiAPI_shutdown ( void );
 
