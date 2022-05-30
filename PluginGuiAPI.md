@@ -1,6 +1,6 @@
 # The plugin-GUI API
 
-PluginGUI is kinda strange entity. Xemu loads a shared object from the preferences directory called "plugingui.so". Xemu's primitive GUI abstraction is outsourced to that object from now. Currently, this kind of GUI is only supported on OSes using UNIX-style dlopen/dlsym/..., so not on Windows.
+PluginGUI is kinda strange entity. Xemu loads a shared object from the preferences directory called `plugingui.so`. Xemu's primitive GUI abstraction is outsourced to that object from now. Currently, this kind of GUI is only supported on OSes using UNIX-style `dlopen`/`dlsym`/..., so not on Windows. However there is not so much value to use plugin-GUI on OSes like Windows (or even Mac) as their native GUI is supported by Xemu built-in and looks native, and nice enough. On Linux, Xemu has the GTK3 GUI built-in though. Also, in case of the lack of any GUI support, Xemu still has the OSD GUI built-in, which should work all the time, even when there is no windowing system at all behind (like SDL2 on raw framebuffer). However in cases like running Xemu on HaikuOS for example (though OSD GUI would still work) a native Haiku UI can be useful in form of a plugin-GUI (I don't plan to have every possible GUIs exist in Xemu built-in, which are more "exotic" and/or requires non-C programming languages).
 
 The goal: provide ability to create "exotic" GUI not so much OK to be put into the mainline Xemu, like C++ implementation needed for some OS,
 supporting not so commonly used OSes with native GUI, and things like that.
@@ -14,7 +14,9 @@ Other than this, you need to extract some type defines / etc from Xemu itself.
 
 TODO: I should write a test case to also function as a skeleton of a simple plugin-GUI implementation.
 
-The object should/can "export" the following functions with the very exact prototypes (the ones which are not compulsory simply can be skipped and not exported _at_all_ as symbols):
+The word **export** in this document just means that you have your function not declared as "static" though can be `dlsym()`'ed by Xemu.
+
+The object should/can "export" the following functions with the very exact prototypes (the ones which are not compulsory simply can be skipped and not exported _at all_ as symbols):
 
 ## const int XemuPluginGuiAPI_compatibility_const;
 
