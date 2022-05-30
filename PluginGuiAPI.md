@@ -30,11 +30,11 @@ if Xemu needs to break the API in the future it will use another `PLUGINGUI_COMP
 
 If plugin's compatibility level does not match with Xemu's, Xemu will refuse to use the plugin, even `XemuPluginGuiAPI_init()` won't be called!
 
-## int XemuPluginGuiAPI_init ( struct xemuplugingui_init_st *info_struct );
+## int XemuPluginGuiAPI_init ( struct xemuplugingui_info_st *info );
 
-The only compulsory function export. Called to initialize the plugin. The struct pointer holds various information and also a function pointer `info_struct->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()` in this function), however, if you plan to use this `info_struct`, then first, you need to save this pointer to a variable, second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
+The only compulsory function export. Called to initialize the plugin. The struct pointer holds various information and also a function pointer `info->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()` in this function), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer to a variable (since it won't be provided again just here in "init"), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
 
-`info_struct->flags` are (bit-fields):
+`info->flags` are (bit-fields):
 
     PLUGINGUI_INITFLAG_X11          1
     PLUGINGUI_INITFLAG_WAYLAND      2
