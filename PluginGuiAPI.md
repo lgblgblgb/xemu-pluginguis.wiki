@@ -97,4 +97,6 @@ Not compulsory, HOWEVER if you don't export this, no functionality will be avail
 
 Not compulsory, HOWEVER if you don't export this, the menu itself won't work for the user at all, which would make the whole GUI plugin is kinda pointless ... Opens the popup menu. See `xemu/gui/gui_*.c` files for examples. The call can be blocky or non-blocky. So in theory it's possible to create a menu system which does not stop the emulation with handling some of the work in `XemuPluginGuiAPI_iteration()`. However note, that it's not tested/tried at all, and may not work!!!
 
+This function is called when user want to enter into the menu, normally right clicking into the emulator window, expecting to have the context-like UI menu of Xemu popping up, thus the name "popup" for this function.
+
 The argument points to the root of the menu system, but you can decide to remember the last menu user was in, and showing that. The built-in OSD GUI for example does this. However, you still need the "desc" parameter, as the first time entering the menu, there is no information where the user was inside the menu, thus the root (the passed "desc") must be used.
