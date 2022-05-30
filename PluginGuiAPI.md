@@ -32,16 +32,16 @@ If plugin's compatibility level does not match with Xemu's, Xemu will refuse to 
 
 ## int XemuPluginGuiAPI_init ( struct xemuplugingui_info_st *info );
 
-The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer to a variable (since it won't be provided again just here in "init"), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date.
+The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this "init" function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer (since it won't be provided again), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date before using information from it later (not here in "init").
 
 `info->flags` are (bit-fields):
 
     PLUGINGUI_INITFLAG_X11          1
     PLUGINGUI_INITFLAG_WAYLAND      2
 
-These flags are sent by Xemu so the plugin can see what SDL runs on. It's only important if you have the problem that your own widget want to use with Xemu as a plugin supports both of Wayland and X11, and you don't know what Xemu uses at all. Surely, if your plugin is nothing to do with X11/Wayland, you don't need to worry on these flags.
+These flags are sent by Xemu so the plugin can see what SDL runs on. It's only important if you have the problem that your own widget want to use with Xemu as a plugin supports both of Wayland and X11, and you don't know what Xemu uses at all. Surely, if your plugin is nothing to do with X11/Wayland, you don't need to worry on these flags. More flags may be added in the future though!
 
-More flags may be added in the future though!
+`info->length` can be useful to check if the size of `struct xemuplugingui_info_st` really matches. If it does not, it means the plugin uses another (probably older) definition of this `struct` than Xemu, which can be dangerous, however, I don't plan to modify the _existing_ part of the structure, only maybe adding fields to it, later.
 
 Other fields of the `struct xemuplugingui_info_st` can be studied in `common/xemu_plugingui.h` in this repository.
 
