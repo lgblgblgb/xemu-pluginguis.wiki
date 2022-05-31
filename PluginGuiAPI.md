@@ -32,7 +32,7 @@ If plugin's compatibility level does not match with Xemu's, Xemu will refuse to 
 
 ## int XemuPluginGuiAPI_init ( struct xemuplugingui_info_st *info );
 
-The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this "init" function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer (since it won't be provided again), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date before using information from it later (not here in "init"). It's not recommended to call `info_updater()` from the "iteration" callback (see later), as `info_updater()` can be really slow!
+The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this "init" function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer (since it won't be provided again), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date before using information from it later (not here in "init"). It's not recommended to call `info_updater()` from the "iteration" callback (see later), as `info_updater()` can be really slow! Also, do not try to modify anything in the structure got by its pointer ever!
 
 `info->flags` are (bit-fields):
 
