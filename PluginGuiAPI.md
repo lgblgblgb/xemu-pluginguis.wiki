@@ -32,7 +32,7 @@ If plugin's compatibility level does not match with Xemu's, Xemu will refuse to 
 
 ## int XemuPluginGuiAPI_init ( struct xemuplugingui_info_st *info );
 
-The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this "init" function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer (since it won't be provided again), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date before using information from it later (not here in "init").
+The only compulsory function export. Called to initialize the plugin. The struct given by the pointer holds various information and also a function pointer `info->info_updater()`. Entering this "init" function, the structure is up-to-date (thus no need to call `info_updater()`), however, if you plan to use this `info` pointer later in other callbacks from Xemu, then first, you need to save this pointer (since it won't be provided again), second, you may need to call that `info_updater()` to update the content of the structure to be up-to-date before using information from it later (not here in "init"). It's not recommended to call `info_updater()` from the "iteration" callback (see later), as `info_updater()` can be really slow!
 
 `info->flags` are (bit-fields):
 
@@ -77,7 +77,7 @@ These calls are blocky, thus should only return when user made some selection an
 
 ## int XemuPluginGuiAPI_iteration ( void );
 
-Not compulsory. Xemu calls this (if exported at all, of course) quite often, usually several dozens of time within a second. Can be used for some purpose, however the exact frequency cannot be told and not stable either. This function should return as soon as possible (as its in the emulation main loop, thus largely affecting the emulation performance!), even without not doing anything if not needed (but then should be not even defined/exported).
+Not compulsory. Xemu calls this (if exported at all, of course) quite often, usually several dozens of time within a second. Can be used for some purpose, however the exact frequency cannot be told and not stable either. This function should **return as quick as possible** (as its in the emulation main loop, thus largely affecting the emulation performance!), even without not doing anything if not needed (but then should be not even defined/exported). Also it's very much not recommended to call the `info_updater()` from the `info` struct got in the "init" function as `info_updater()` can be **really slow**!
 
 Return value is the number of GUI iterations this function did. Not so much any useful meaning of it, maybe used by some debug messages to tell how many iterations handled one call of this function. For example GTK:
 
