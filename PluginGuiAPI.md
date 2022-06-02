@@ -53,6 +53,14 @@ This function is called by Xemu _after_ `XemuPluginGuiAPI_compatibility_const` i
 
 Not compulsory. If defined, it will be called on shutting down the GUI subsystem (Xemu's exit time probably). If your plugin does not need anything fancy to shut it down, simply do not export this symbol (as usual with the "not compulsory" exported symbols).
 
+Be careful, Xemu befor exiting (and maybe at other cases in the future) totally "kicks out" the plugin after this, ie `dlcose()` etc. So if:
+
+* you did something fancy to have thread, exit handler, anything really ...
+* need some uninitialization
+* close your GUI session, eg some connection to windowing server whatever, if you did that at all in the "init" function
+
+then you **must** have this, and basically "undo" everything you've done probably in the "init" function, but also possible later in other callbacks. You may have ugly crashes once Xemu `dlclose()` the plugin which is still actively (or will be) used in some way or another ...
+
 ## int XemuPluginGuiAPI_ShowSimpleMessageBox(Uint32 flags, const char *title, const char *message, SDL_Window *window);
 ## int XemuPluginGuiAPI_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid);
 
