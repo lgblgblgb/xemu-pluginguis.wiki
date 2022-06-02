@@ -64,7 +64,7 @@ then you **must** have this, and basically "undo" everything you've done probabl
 ## int XemuPluginGuiAPI_ShowSimpleMessageBox(Uint32 flags, const char *title, const char *message, SDL_Window *window);
 ## int XemuPluginGuiAPI_ShowMessageBox(const SDL_MessageBoxData *messageboxdata, int *buttonid);
 
-Not compulsory. If defined, it will be used to replace the functionality of SDL2's `SDL_ShowSimpleMessageBox()` and `XemuPluginGuiAPI_ShowMessageBox()`, with its very same API and behaviour. So you need to "emulate" their APIs and behaviour exactly. Consult the SDL2 wiki/documentation how these functions should work.
+Not compulsory. If defined, these will be used to replace the functionality of SDL2's `SDL_ShowSimpleMessageBox()` and `XemuPluginGuiAPI_ShowMessageBox()`, with its very same API and behaviour. So you need to "emulate" their APIs and behaviour exactly. Consult the SDL2 wiki/documentation how these functions should work.
 
 Note, that for almost all platforms, these functions of SDL2 works nicely, there is no need to provide these (even with Haiku, for example). The only cases I can think of, when these are useful to be implemented and exported by a plugin:
 
@@ -87,7 +87,7 @@ These calls are blocky, thus should only return when user made some selection an
 
 Not compulsory. Xemu calls this (if exported at all, of course) quite often, usually several dozens of time within a second. Can be used for some purpose, however the exact frequency cannot be told and not stable either. This function should **return as quick as possible** (as its in the emulation main loop, thus largely affecting the emulation performance!), even without not doing anything if not needed (but then should be not even defined/exported). Also it's very much not recommended to call the `info_updater()` from the `info` struct got in the "init" function as `info_updater()` can be **really slow**!
 
-Return value is the number of GUI iterations this function did. Not so much any useful meaning of it, maybe used by some debug messages to tell how many iterations handled one call of this function. For example GTK:
+Return value is the number of GUI iterations this function did. Not so much any useful meaning of it, maybe used by some debug messages to tell how many iterations handled one call of this function. For example GTK (note: this is an example to write a GTK GUI plugin for Xemu which uses some kind of async behaviour not to be "blocky" in the menu - popup callback - for example, it's totally legal to have a GTK or any other plugin which is blocky everywhere!):
 
 	int XemuPluginGuiAPI_iteration ( void )
 	{
@@ -107,7 +107,7 @@ Not compulsory, HOWEVER if you don't export this, no functionality will be avail
 
 ### int XemuPluginGuiAPI_popup ( const struct menu_st desc[] );
 
-Not compulsory, HOWEVER if you don't export this, the menu itself won't work for the user at all, which would make the whole GUI plugin is kinda pointless ... Opens the popup menu. See `xemu/gui/gui_*.c` files for examples. The call can be blocky or non-blocky. So in theory it's possible to create a menu system which does not stop the emulation with handling some of the work in `XemuPluginGuiAPI_iteration()`. However note, that it's not tested/tried at all, and may not work!!!
+Not compulsory, HOWEVER if you don't export this, the menu itself won't work for the user at all, which would make the whole GUI plugin is kinda pointless ... Opens the popup menu. See `xemu/gui/gui_*.c` files for examples. The call can be blocky or non-blocky. So in theory it's possible to create a menu system which does not stop the emulation with handling some of the work in `XemuPluginGuiAPI_iteration()`. However note, that it's not tested/tried at all too much (via the plugin interface at least), and may not work (or only not working on some systems, etc)!!!
 
 This function is called when user want to enter into the menu, normally right clicking into the emulator window, expecting to have the context-like UI menu of Xemu popping up, thus the name "popup" for this function.
 
